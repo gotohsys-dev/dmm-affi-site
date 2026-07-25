@@ -40,7 +40,7 @@
 		const displayTitle =
 			product.title.length > 80 ? product.title.substring(0, 80) + '...' : product.title;
 		const prefix = product.is_sale ? '【セール中】' : '';
-		return `${prefix}🎯 ガチャで「${displayTitle}」が当たったよ！ ${product.affiliate_url} 毎日エ〇本ガチャ https://dmm-affi-site.vercel.app/fanzabook #FANZAブックス #FANZA`;
+		return `${prefix}🎯 ガチャで「${displayTitle}」が当たったよ！ ${product.affiliate_url} 毎日エロ本ガチャ https://dmm-affi-site.vercel.app/fanzabook #FANZAブックス #FANZA`;
 	};
 
 	const handleToggleFav = (product: any) => {
@@ -70,12 +70,12 @@
 
 {#if products.length === 0}
 	<div class="py-10 text-center text-white">
-		<span class="spinner">エ〇本ガチャを回しています...</span>
+		<span class="spinner">エロ本ガチャを回しています...</span>
 	</div>
 {:else if products.length === 1}
 	<div class="flex min-h-screen items-center justify-center">
 		<Card maxWidth="max-w-lg">
-			<h2 class="mb-4 text-2xl font-bold">🎯 エ〇本ガチャ結果</h2>
+			<h2 class="mb-4 text-2xl font-bold">🎯 エロ本ガチャ結果</h2>
 
 			<a
 				href={products[0].affiliate_url}
@@ -164,7 +164,7 @@
 	</div>
 {:else}
 	<div class="min-h-screen bg-gradient-to-br from-gray-900 to-black py-10">
-		<h2 class="mb-8 text-center text-3xl font-bold text-white">🎯 エ〇本10 連ガチャ結果</h2>
+		<h2 class="mb-8 text-center text-3xl font-bold text-white">🎯 エロ本10 連ガチャ結果</h2>
 
 		<div class="grid gap-6 px-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 			{#each products as p}

@@ -61,7 +61,7 @@
 		const displayTitle =
 			product.title.length > 80 ? product.title.substring(0, 80) + '...' : product.title;
 		const prefix = product.is_sale ? '【セール中】' : '';
-		return `${prefix}🎯 ガチャで「${displayTitle}」が当たったよ！ ${product.affiliate_url} 毎日エ〇ガチャhttps://dmm-affi-site.vercel.app/ #おすすめAV #FANZA`;
+		return `${prefix}🎯 ガチャで「${displayTitle}」が当たったよ！ ${product.affiliate_url} 毎日エロガチャhttps://dmm-affi-site.vercel.app/ #おすすめAV #FANZA`;
 	};
 
 	const handleToggleFav = (product: any) => {

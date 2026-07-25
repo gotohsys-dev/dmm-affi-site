@@ -49,7 +49,7 @@
 </script>
 
 <svelte:head>
-	<title>お気に入り一覧 | 毎日エ〇ガチャ</title>
+	<title>お気に入り一覧 | 毎日エロガチャ</title>
 </svelte:head>
 
 <div
@@ -221,7 +221,10 @@
 									{:else if item.image_url}
 										<!-- svelte-ignore a11y-missing-attribute -->
 										<a
-											href={item.type === 'actress' ? (item.list_url_digital || `https://www.dmm.co.jp/search/=/searchstr=${encodeURIComponent(item.title)}/`) : item.id}
+											href={item.type === 'actress'
+												? item.list_url_digital ||
+													`https://www.dmm.co.jp/search/=/searchstr=${encodeURIComponent(item.title)}/`
+												: item.id}
 											target="_blank"
 											rel="sponsored"
 											class="group block h-full w-full"
@@ -245,7 +248,14 @@
 										{/if}
 
 										<!-- svelte-ignore a11y-missing-attribute -->
-										<a href={item.type === 'actress' ? (item.list_url_digital || `https://www.dmm.co.jp/search/=/searchstr=${encodeURIComponent(item.title)}/`) : item.id} target="_blank" rel="sponsored">
+										<a
+											href={item.type === 'actress'
+												? item.list_url_digital ||
+													`https://www.dmm.co.jp/search/=/searchstr=${encodeURIComponent(item.title)}/`
+												: item.id}
+											target="_blank"
+											rel="sponsored"
+										>
 											<h4
 												class="mb-2 line-clamp-2 h-10 text-sm font-semibold transition hover:text-red-400"
 											>
@@ -294,7 +304,8 @@
 										{#if item.type === 'actress'}
 											<div class="flex flex-col gap-1">
 												<a
-													href={item.list_url_digital || `https://www.dmm.co.jp/search/=/searchstr=${encodeURIComponent(item.title)}/`}
+													href={item.list_url_digital ||
+														`https://www.dmm.co.jp/search/=/searchstr=${encodeURIComponent(item.title)}/`}
 													target="_blank"
 													class="w-full rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 py-2 text-center text-xs font-bold text-white transition hover:from-blue-700 hover:to-indigo-700"
 												>

@@ -72,7 +72,7 @@
 </script>
 
 <div class="p-4 text-center">
-	<h1 class="mb-4 text-2xl font-bold">🎯 毎日エ〇本ガチャ</h1>
+	<h1 class="mb-4 text-2xl font-bold">🎯 毎日エロ本ガチャ</h1>
 	<p class="mb-6">人気の電子書籍からランダムで表示(画面更新すると表示が変わります☆)</p>
 </div>
 
