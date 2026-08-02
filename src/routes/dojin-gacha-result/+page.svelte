@@ -62,7 +62,7 @@
 <div class="my-4 flex justify-center">
 	<ins class="widget-banner"></ins><script
 		class="widget-banner-script"
-		src="https://widget-view.dmm.co.jp/js/banner_placement.js?affiliate_id=honebuto-001&banner_id=1970_640_200"
+		src="https://widget-view.dmm.co.jp/js/banner_placement.js?affiliate_id=honebuto-001&banner_id=2026_640_200"
 	></script>
 </div>
 
