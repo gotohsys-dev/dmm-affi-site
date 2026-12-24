@@ -67,7 +67,7 @@
 			(product.maker || '').trim() ||
 			'人気作品';
 		const nameText = rawName.length > 80 ? rawName.substring(0, 80) + '...' : rawName;
-		return `${prefix}🎯 ガチャで ${rarity}${rankText}${nameText} が当たったよ！ ${product.affiliate_url} 毎日エロガチャhttps://dmm-affi-site.vercel.app/ #おすすめAV #FANZA`;
+		return `${prefix}🎯 ガチャで ${rarity}${rankText}${nameText} の作品が当たったよ！ ${product.affiliate_url} 毎日エロガチャhttps://dmm-affi-site.vercel.app/ #おすすめAV #FANZA`;
 	};
 
 	const handleToggleFav = (product: any) => {
