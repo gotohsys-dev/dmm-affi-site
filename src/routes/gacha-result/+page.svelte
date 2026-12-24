@@ -58,10 +58,16 @@
 	};
 
 	const getShareText = (product: any) => {
-		const displayTitle =
-			product.title.length > 80 ? product.title.substring(0, 80) + '...' : product.title;
 		const prefix = product.is_sale ? '【セール中】' : '';
-		return `${prefix}🎯 ガチャで「${displayTitle}」が当たったよ！ ${product.affiliate_url} 毎日エロガチャhttps://dmm-affi-site.vercel.app/ #おすすめAV #FANZA`;
+		const rarity = product.rarity || '';
+		const rankText = product.rank ? `【${product.rank}位】` : '';
+		const rawName =
+			(product.actresses || '').trim() ||
+			(product.series || '').trim() ||
+			(product.maker || '').trim() ||
+			'人気作品';
+		const nameText = rawName.length > 80 ? rawName.substring(0, 80) + '...' : rawName;
+		return `${prefix}🎯 ガチャで ${rarity}${rankText}${nameText} が当たったよ！ ${product.affiliate_url} 毎日エロガチャhttps://dmm-affi-site.vercel.app/ #おすすめAV #FANZA`;
 	};
 
 	const handleToggleFav = (product: any) => {
