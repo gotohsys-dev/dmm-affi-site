@@ -37,10 +37,12 @@
 	};
 
 	const getShareText = (product: any) => {
-		const displayTitle =
-			product.title.length > 80 ? product.title.substring(0, 80) + '...' : product.title;
 		const prefix = product.is_sale ? '【セール中】' : '';
-		return `${prefix}🎯 同人ガチャで「${displayTitle}」が当たったよ！ ${product.affiliate_url} 毎日同人ガチャ https://dmm-affi-site.vercel.app/dojin #おすすめ同人 #FANZA`;
+		const rarity = product.rarity || '';
+		const rankText = product.rank ? `【${product.rank}位】` : '';
+		const rawName = (product.series || '').trim() || (product.maker || '').trim() || '人気同人作品';
+		const nameText = rawName.length > 80 ? rawName.substring(0, 80) + '...' : rawName;
+		return `${prefix}🎯 同人ガチャで ${rarity}${rankText}${nameText} の作品が当たったよ！ ${product.affiliate_url} 毎日同人ガチャ https://dmm-affi-site.vercel.app/dojin #おすすめ同人 #FANZA`;
 	};
 
 	const handleToggleFav = (product: any) => {
