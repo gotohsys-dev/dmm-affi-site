@@ -6,6 +6,7 @@
 			<a href="/dojin" class="px-4 hover:underline">同人ガチャ</a>
 			<a href="/fanzabook" class="px-4 hover:underline">エロ本ガチャ</a>
 			<a href="/actress" class="px-4 hover:underline">女優ガチャ</a>
+			<a href="/exam" class="px-4 font-semibold text-pink-400 hover:text-pink-300 hover:underline">女優検定</a>
 			<a
 				href="/favorites"
 				class="px-4 font-semibold text-yellow-400 hover:text-yellow-300 hover:underline"
