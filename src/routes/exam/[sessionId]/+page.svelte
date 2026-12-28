@@ -19,6 +19,8 @@
 	let isFinishing = false;
 	let errorMessage = '';
 
+	const kanaLabels = ['ア', 'イ', 'ウ', 'エ', 'オ'];
+
 	onMount(() => {
 		sessionId = $page.params.sessionId ?? '';
 		const cached = getCachedExamSession(sessionId);
@@ -71,86 +73,115 @@
 </script>
 
 <svelte:head>
-	<title>出題中 ({currentIndex + 1}/{totalQuestions}) | 女優検定</title>
+	<title>問{currentIndex + 1} ({currentIndex + 1}/{totalQuestions}) | 女優検定</title>
 </svelte:head>
 
-<main class="container mx-auto max-w-2xl px-4 py-8">
+<main class="container mx-auto max-w-3xl px-4 py-8">
 	{#if errorMessage && !session}
-		<div class="rounded-2xl border border-red-500/40 bg-gray-800 p-6 text-center">
-			<p class="mb-4 text-red-300">{errorMessage}</p>
+		<div class="rounded-lg border-2 border-red-400 bg-white p-6 text-center text-gray-900 shadow">
+			<p class="mb-4 text-red-600 font-semibold">{errorMessage}</p>
 			<a
 				href="/exam"
-				class="inline-block rounded-lg bg-pink-600 px-5 py-2.5 font-semibold text-white hover:bg-pink-500"
+				class="inline-block rounded border border-gray-800 bg-gray-900 px-5 py-2.5 font-semibold text-white hover:bg-gray-700"
 			>
 				検定トップへ戻る
 			</a>
 		</div>
 	{:else if session && currentQuestion}
-		<div class="rounded-2xl border border-gray-700 bg-gray-800/80 p-5 shadow-xl sm:p-7">
-			<!-- 進捗バー -->
-			<div class="mb-5">
-				<div class="mb-1.5 flex items-center justify-between text-sm">
-					<span class="font-bold text-pink-400">問題 {currentIndex + 1} / {totalQuestions}</span>
-					<span class="text-xs text-gray-400">{progressPercent}%</span>
+		<!-- 試験用紙風コンテナ（基本情報技術者試験イメージ） -->
+		<div
+			class="rounded-sm border-2 border-gray-800 bg-[#fdfcf8] p-6 text-gray-900 shadow-2xl sm:p-10"
+			style="font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif;"
+		>
+			<!-- 試験ヘッダー -->
+			<div class="mb-6 border-b-2 border-gray-800 pb-3">
+				<div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-600">
+					<span>令和8年度 女優検定試験（午前）</span>
+					<span>解答進捗：{currentIndex + 1} / {totalQuestions} 問（{progressPercent}%）</span>
 				</div>
-				<div class="h-2.5 w-full overflow-hidden rounded-full bg-gray-700">
+				<div class="mt-2 h-1.5 w-full bg-gray-200">
 					<div
-						class="h-full rounded-full bg-gradient-to-r from-pink-500 to-rose-500 transition-all duration-300"
+						class="h-full bg-gray-800 transition-all duration-300"
 						style="width: {progressPercent}%"
 					></div>
 				</div>
 			</div>
 
-			<!-- モザイク画像 -->
-			<div class="mb-6 overflow-hidden rounded-xl bg-gray-900">
-				<img
-					src={currentQuestion.masked_image_url}
-					alt={`問題 ${currentIndex + 1} のモザイク画像`}
-					class="mx-auto max-h-80 w-full object-contain"
-				/>
+			<!-- 問題文 -->
+			<div class="mb-6">
+				<p class="text-base font-bold leading-relaxed text-gray-900 sm:text-lg">
+					<span class="mr-2 inline-block border border-gray-800 bg-gray-900 px-2 py-0.5 text-sm text-white">
+						問 {currentIndex + 1}
+					</span>
+					次のパッケージ画像（文字領域加工済）に単独で出演している女優として、最も適切なものをア〜オの中から一つ選べ。
+				</p>
 			</div>
 
-			<!-- 5択ボタン -->
-			<div class="space-y-2.5">
-				{#each currentQuestion.choices as choice}
+			<!-- モザイク画像（試験用紙の図表枠） -->
+			<div class="mb-8 border border-gray-400 bg-white p-3">
+				<img
+					src={currentQuestion.masked_image_url}
+					alt={`問${currentIndex + 1} 図`}
+					class="mx-auto max-h-80 w-full object-contain"
+				/>
+				<div class="mt-2 text-center text-xs text-gray-500">図 {currentIndex + 1}　対象作品パッケージ</div>
+			</div>
+
+			<!-- 5択ボタン（ア〜オ マークシート風） -->
+			<div class="space-y-3" style="font-family: sans-serif;">
+				{#each currentQuestion.choices as choice, i}
 					{@const isSelected = selectedActressId === choice.id}
 					{@const isCorrectChoice = answerResult?.correct_actress_id === choice.id}
 					<button
 						type="button"
 						disabled={Boolean(answerResult) || isSubmitting}
 						on:click={() => handleSelectChoice(choice.id)}
-						class="w-full rounded-xl border px-4 py-3.5 text-left font-semibold transition {answerResult
+						class="flex w-full items-center gap-3 rounded-sm border px-4 py-3 text-left transition {answerResult
 							? isCorrectChoice
-								? 'border-emerald-500 bg-emerald-900/40 text-emerald-200'
+								? 'border-emerald-700 bg-emerald-50 text-emerald-950 font-bold'
 								: isSelected
-									? 'border-red-500 bg-red-900/40 text-red-200'
-									: 'border-gray-700 bg-gray-900/40 text-gray-400'
+									? 'border-red-600 bg-red-50 text-red-900'
+									: 'border-gray-300 bg-gray-50 text-gray-400'
 							: isSelected
-								? 'border-pink-500 bg-pink-900/40 text-white'
-								: 'border-gray-700 bg-gray-900/70 text-white hover:border-pink-400 hover:bg-gray-700/70'}"
+								? 'border-gray-900 bg-gray-200 text-gray-900 font-bold'
+								: 'border-gray-400 bg-white text-gray-900 hover:border-gray-900 hover:bg-gray-100'}"
 					>
-						{choice.name}
+						<span
+							class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-sm font-bold {answerResult
+								? isCorrectChoice
+									? 'border-emerald-700 bg-emerald-700 text-white'
+									: isSelected
+										? 'border-red-600 bg-red-600 text-white'
+										: 'border-gray-300 text-gray-400'
+								: isSelected
+									? 'border-gray-900 bg-gray-900 text-white'
+									: 'border-gray-700 text-gray-800'}"
+						>
+							{kanaLabels[i] ?? i + 1}
+						</span>
+						<span class="text-base">{choice.name}</span>
 					</button>
 				{/each}
 			</div>
 
 			{#if errorMessage}
-				<div class="mt-4 rounded-lg bg-red-900/50 p-3 text-sm text-red-200">{errorMessage}</div>
+				<div class="mt-4 border border-red-400 bg-red-50 p-3 text-sm text-red-700">{errorMessage}</div>
 			{/if}
 
 			<!-- 回答確定後の正誤バナー＆商品リンク（回答前は非表示） -->
 			{#if answerResult}
 				<div
-					class="mt-6 rounded-xl border p-4 {answerResult.is_correct
-						? 'border-emerald-500/50 bg-emerald-950/40'
-						: 'border-red-500/50 bg-red-950/40'}"
+					class="mt-6 border-2 p-4 {answerResult.is_correct
+						? 'border-emerald-700 bg-emerald-50'
+						: 'border-red-600 bg-red-50'}"
+					style="font-family: sans-serif;"
 				>
 					<div class="flex flex-wrap items-center justify-between gap-2">
-						<div class="text-lg font-bold {answerResult.is_correct ? 'text-emerald-300' : 'text-red-300'}">
-							{answerResult.is_correct ? '⭕ 正解！' : '❌ 不正解...'}
+						<div class="text-lg font-bold {answerResult.is_correct ? 'text-emerald-800' : 'text-red-800'}">
+							{answerResult.is_correct ? '⭕ 正解' : '❌ 不正解'}
 						</div>
-						<div class="text-sm text-gray-200">
-							正解: <span class="font-bold text-white">{answerResult.correct_actress_name}</span>
+						<div class="text-sm text-gray-800">
+							正解：<span class="font-bold text-gray-950">{answerResult.correct_actress_name}</span>
 						</div>
 					</div>
 
@@ -159,7 +190,7 @@
 							href={answerResult.affiliate_url}
 							target="_blank"
 							rel="noopener noreferrer nofollow"
-							class="flex-1 rounded-lg border border-amber-500/50 bg-amber-600/20 px-4 py-2.5 text-center text-sm font-semibold text-amber-200 transition hover:bg-amber-600/30"
+							class="flex-1 rounded-sm border border-amber-700 bg-amber-100 px-4 py-2.5 text-center text-sm font-bold text-amber-950 transition hover:bg-amber-200"
 						>
 							正解を確認する（商品ページへ）↗
 						</a>
@@ -167,14 +198,14 @@
 							type="button"
 							on:click={handleNext}
 							disabled={isFinishing}
-							class="flex-1 rounded-lg bg-pink-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-pink-500 disabled:opacity-50"
+							class="flex-1 rounded-sm bg-gray-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-gray-700 disabled:opacity-50"
 						>
 							{#if isFinishing}
-								集計中...
+								採点中...
 							{:else if currentIndex + 1 < totalQuestions}
 								次の問題へ →
 							{:else}
-								結果を見る →
+								採点結果を見る →
 							{/if}
 						</button>
 					</div>
@@ -182,6 +213,6 @@
 			{/if}
 		</div>
 	{:else}
-		<div class="py-16 text-center text-gray-400">読み込み中...</div>
+		<div class="py-16 text-center text-gray-400">問題用紙を準備中...</div>
 	{/if}
 </main>
