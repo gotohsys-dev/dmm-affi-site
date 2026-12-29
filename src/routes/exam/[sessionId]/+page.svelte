@@ -18,6 +18,7 @@
 	let isSubmitting = false;
 	let isFinishing = false;
 	let errorMessage = '';
+	let isZoomed = false;
 
 	const kanaLabels = ['ア', 'イ', 'ウ', 'エ', 'オ'];
 
@@ -117,14 +118,26 @@
 				</p>
 			</div>
 
-			<!-- モザイク画像（試験用紙の図表枠） -->
+			<!-- モザイク画像（試験用紙の図表枠・クリックで拡大） -->
 			<div class="mb-8 border border-gray-400 bg-white p-3">
-				<img
-					src={currentQuestion.masked_image_url}
-					alt={`問${currentIndex + 1} 図`}
-					class="mx-auto max-h-80 w-full object-contain"
-				/>
-				<div class="mt-2 text-center text-xs text-gray-500">図 {currentIndex + 1}　対象作品パッケージ</div>
+				<button
+					type="button"
+					on:click={() => (isZoomed = true)}
+					class="group relative block w-full cursor-zoom-in focus:outline-none"
+					title="クリックして拡大"
+				>
+					<img
+						src={currentQuestion.masked_image_url}
+						alt={`問${currentIndex + 1} 図`}
+						class="mx-auto max-h-80 w-full object-contain transition group-hover:opacity-90"
+					/>
+					<span
+						class="mt-2 inline-block rounded border border-gray-300 bg-gray-100 px-2.5 py-0.5 text-xs text-gray-700"
+					>
+						🔍 クリックして拡大表示
+					</span>
+				</button>
+				<div class="mt-1 text-center text-xs text-gray-500">図 {currentIndex + 1}　対象作品パッケージ</div>
 			</div>
 
 			<!-- 5択ボタン（ア〜オ マークシート風） -->
@@ -214,5 +227,24 @@
 		</div>
 	{:else}
 		<div class="py-16 text-center text-gray-400">問題用紙を準備中...</div>
+	{/if}
+
+	{#if isZoomed && currentQuestion}
+		<div
+			class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4"
+			on:click={() => (isZoomed = false)}
+			role="button"
+			tabindex="0"
+			on:keydown={(e) => e.key === 'Escape' && (isZoomed = false)}
+		>
+			<div class="relative max-h-[92vh] max-w-4xl">
+				<img
+					src={currentQuestion.masked_image_url}
+					alt={`問${currentIndex + 1} 拡大図`}
+					class="max-h-[88vh] w-auto rounded bg-white object-contain shadow-2xl"
+				/>
+				<div class="mt-2 text-center text-xs text-gray-300">クリックまたは Esc で閉じる</div>
+			</div>
+		</div>
 	{/if}
 </main>
