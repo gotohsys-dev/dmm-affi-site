@@ -194,7 +194,7 @@
 				</h2>
 				<div class="mx-auto my-4 h-0.5 w-24 bg-amber-600"></div>
 				<p class="text-sm leading-relaxed text-gray-800">
-					あなたは令和8年度 女優検定試験において<br />
+					あなたはセクシー女優検定試験において<br />
 					下記の通り優秀な成績を収められたことを証します。
 				</p>
 				<div class="my-6 inline-block border border-amber-600/50 bg-amber-50/70 px-8 py-4">

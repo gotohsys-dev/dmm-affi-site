@@ -67,10 +67,10 @@
 		<!-- ヘッダー -->
 		<div class="mb-6 border-b-2 border-gray-800 pb-4 text-center">
 			<div class="text-xs font-semibold tracking-widest text-gray-600">
-				令和8年度 全国統一オンライン試験
+				オンライン多肢選択式検定
 			</div>
 			<h1 class="mt-2 text-3xl font-extrabold tracking-wide text-gray-950 sm:text-4xl">
-				女優検定試験
+				セクシー女優検定試験
 			</h1>
 			<p class="mt-2 text-sm text-gray-700">
 				文字領域を加工したパッケージ画像から出演女優を特定する多肢選択式（ア〜オ）検定

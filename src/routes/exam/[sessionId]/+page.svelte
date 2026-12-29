@@ -97,7 +97,7 @@
 			<!-- 試験ヘッダー -->
 			<div class="mb-6 border-b-2 border-gray-800 pb-3">
 				<div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-600">
-					<span>令和8年度 女優検定試験（午前）</span>
+					<span>セクシー女優検定試験</span>
 					<span>解答進捗：{currentIndex + 1} / {totalQuestions} 問（{progressPercent}%）</span>
 				</div>
 				<div class="mt-2 h-1.5 w-full bg-gray-200">
