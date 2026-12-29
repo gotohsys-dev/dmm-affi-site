@@ -90,10 +90,22 @@
 
 	function shareOnX() {
 		if (!result) return;
+		const score100 = Math.round((result.score / result.total) * 100);
+		const passLabel = score100 >= 65 ? '合格' : '不合格';
 		const examUrl = `${window.location.origin}/exam`;
-		const text = `【女優検定】\nスコア: ${result.score} / ${result.total}問正解\n偏差値: ${result.deviation_score.toFixed(1)}\nランク: ${result.rank}\n\nあなたも挑戦してみよう！`;
+		const text = `【女優検定】${passLabel}！\n得点: ${score100}点 / 100点 (${result.score}/${result.total}問)\n偏差値: ${result.deviation_score.toFixed(1)}\n認定ランク: ${result.rank}\n\nあなたも挑戦してみよう！`;
 		const intentUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(examUrl)}`;
 		window.open(intentUrl, '_blank', 'noopener,noreferrer');
+	}
+
+	function shareOnLine() {
+		if (!result) return;
+		const score100 = Math.round((result.score / result.total) * 100);
+		const passLabel = score100 >= 65 ? '合格' : '不合格';
+		const examUrl = `${window.location.origin}/exam`;
+		const text = `【女優検定】${passLabel}！ 得点: ${score100}点/100点 (偏差値: ${result.deviation_score.toFixed(1)} / ${result.rank})`;
+		const lineUrl = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(examUrl)}&text=${encodeURIComponent(text)}`;
+		window.open(lineUrl, '_blank', 'noopener,noreferrer');
 	}
 </script>
 
@@ -148,18 +160,56 @@
 				<button
 					type="button"
 					on:click={shareOnX}
-					class="rounded-xl bg-sky-500 px-6 py-3 font-bold text-white transition hover:bg-sky-400"
+					class="rounded-xl bg-sky-500 px-5 py-3 font-bold text-white transition hover:bg-sky-400"
 				>
-					Xで結果をシェアする
+					Xで結果をシェア
+				</button>
+				<button
+					type="button"
+					on:click={shareOnLine}
+					class="rounded-xl bg-[#06C755] px-5 py-3 font-bold text-white transition hover:bg-[#05b34c]"
+				>
+					LINEでシェア
 				</button>
 				<a
 					href="/exam"
-					class="rounded-xl border border-gray-600 bg-gray-700 px-6 py-3 font-bold text-white transition hover:bg-gray-600"
+					class="rounded-xl border border-gray-600 bg-gray-700 px-5 py-3 font-bold text-white transition hover:bg-gray-600"
 				>
 					もう一度挑戦する
 				</a>
 			</div>
 		</section>
+
+		{#if isPassed}
+			<!-- デジタル合格証 -->
+			<section
+				class="mb-8 rounded-sm border-4 border-double border-amber-500 bg-[#fdfcf8] p-6 text-center text-gray-900 shadow-2xl sm:p-10"
+				style="font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif;"
+			>
+				<div class="text-xs font-semibold tracking-widest text-amber-700">
+					DIGITAL CERTIFICATE OF PASSING
+				</div>
+				<h2 class="mt-2 text-2xl font-extrabold tracking-widest text-gray-950 sm:text-3xl">
+					合 格 証 書
+				</h2>
+				<div class="mx-auto my-4 h-0.5 w-24 bg-amber-600"></div>
+				<p class="text-sm leading-relaxed text-gray-800">
+					あなたは令和8年度 女優検定試験において<br />
+					下記の通り優秀な成績を収められたことを証します。
+				</p>
+				<div class="my-6 inline-block border border-amber-600/50 bg-amber-50/70 px-8 py-4">
+					<div class="text-xs text-gray-600">認定ランク / 得点</div>
+					<div class="mt-1 text-2xl font-extrabold text-gray-950">
+						{result.rank}　（{score100}点 / 100点）
+					</div>
+					<div class="mt-1 text-xs text-gray-600">偏差値：{result.deviation_score.toFixed(1)}</div>
+				</div>
+				<div class="mt-2 flex items-center justify-between text-xs text-gray-500">
+					<span>証書番号：{result.session_id.slice(0, 8).toUpperCase()}</span>
+					<span>毎日エロガチャ 女優検定委員会 印</span>
+				</div>
+			</section>
+		{/if}
 
 		<!-- 全体統計・ヒストグラム -->
 		<section class="mb-8 rounded-2xl border border-gray-700 bg-gray-800/80 p-6 shadow-xl">

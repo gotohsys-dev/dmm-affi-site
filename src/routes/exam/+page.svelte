@@ -16,23 +16,23 @@
 	const tierOptions: { value: DifficultyTier; label: string; desc: string }[] = [
 		{
 			value: 'grade_3',
-			label: '3級（入門・ランキング上位 1,000位）',
-			desc: '超人気作品から出題される入門レベルです。'
+			label: '3級（ランキング上位 3,000位）',
+			desc: '人気作品を中心に出題される入門・基礎レベルです。'
 		},
 		{
 			value: 'grade_2',
-			label: '2級（標準・ランキング上位 3,000位）',
+			label: '2級（ランキング上位 5,000位）',
 			desc: '定番から中堅まで幅広く出題される標準レベルです。'
 		},
 		{
 			value: 'grade_1',
-			label: '1級（上級・ランキング上位 5,000位）',
+			label: '1級（ランキング上位 10,000位）',
 			desc: '深い知識が問われる上級者向けレベルです。'
 		},
 		{
 			value: 'special',
-			label: '特級（マニア・全対象作品）',
-			desc: '全対象作品からランダムに出題される最高難度です。'
+			label: '特級（全対象作品）',
+			desc: '登録されている全対象作品から出題される最高難度です。'
 		}
 	];
 
@@ -59,82 +59,88 @@
 </svelte:head>
 
 <main class="container mx-auto max-w-3xl px-4 py-10">
-	<div class="rounded-2xl border border-gray-700 bg-gray-800/80 p-6 shadow-xl sm:p-8">
-		<div class="mb-6 text-center">
-			<span
-				class="inline-block rounded-full bg-pink-600/20 px-3 py-1 text-xs font-semibold text-pink-300"
-			>
-				50問・5択チャレンジ（65点以上で合格）
-			</span>
-			<h1 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-				女優検定
+	<!-- 試験用紙風コンテナ -->
+	<div
+		class="rounded-sm border-2 border-gray-800 bg-[#fdfcf8] p-6 text-gray-900 shadow-2xl sm:p-10"
+		style="font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif;"
+	>
+		<!-- ヘッダー -->
+		<div class="mb-6 border-b-2 border-gray-800 pb-4 text-center">
+			<div class="text-xs font-semibold tracking-widest text-gray-600">
+				令和8年度 全国統一オンライン試験
+			</div>
+			<h1 class="mt-2 text-3xl font-extrabold tracking-wide text-gray-950 sm:text-4xl">
+				女優検定試験
 			</h1>
-			<p class="mt-2 text-sm text-gray-300">
-				モザイク加工されたパッケージ画像から出演女優を当てる50問の検定です。
+			<p class="mt-2 text-sm text-gray-700">
+				文字領域を加工したパッケージ画像から出演女優を特定する多肢選択式（ア〜オ）検定
 			</p>
 		</div>
 
 		{#if stats?.is_mock}
 			<div
-				class="mb-6 rounded-lg border border-amber-500/40 bg-amber-900/30 px-4 py-3 text-xs text-amber-200"
+				class="mb-6 border border-amber-600 bg-amber-50 px-4 py-3 text-xs text-amber-900"
+				style="font-family: sans-serif;"
 			>
 				現在バックエンドAPI未接続のため、デモモード（モックデータ）で動作します。
 			</div>
 		{/if}
 
-		<!-- ルール・注意事項 -->
-		<section class="mb-6 rounded-xl bg-gray-900/70 p-4 text-sm text-gray-300">
-			<h2 class="mb-2 font-bold text-white">出題ルール・注意事項</h2>
-			<ul class="list-disc space-y-1 pl-5">
-				<li>単体出演作のみから全50問を出題します（同一セッション内で女優の重複はありません）。</li>
-				<li>各問5択から1名を選択してください。回答確定後に正解と商品ページリンクが表示されます。</li>
-				<li>100点満点換算で<strong>65点以上</strong>で合格となります。</li>
+		<!-- 受験上の注意 -->
+		<section class="mb-6 border border-gray-400 bg-white p-4 text-sm text-gray-800">
+			<h2 class="mb-2 border-b border-gray-300 pb-1 font-bold text-gray-950">
+				受験上の注意
+			</h2>
+			<ul class="list-disc space-y-1 pl-5 leading-relaxed">
+				<li>出題は単体出演作のみから最大50問（同一セッション内で女優の重複なし）です。</li>
+				<li>各問の選択肢（ア〜オ）から最も適切な女優を1名選択してください。</li>
+				<li>100点満点換算で <strong>65点以上</strong> で合格となり、デジタル合格証が発行されます。</li>
 			</ul>
 		</section>
 
 		<!-- 全体統計プレビュー -->
 		{#if stats}
-			<section class="mb-6 grid grid-cols-3 gap-3 text-center">
-				<div class="rounded-xl bg-gray-900/70 p-3">
-					<div class="text-xs text-gray-400">平均スコア</div>
-					<div class="mt-1 text-xl font-bold text-pink-400">
-						{stats.mean.toFixed(1)} <span class="text-xs font-normal text-gray-400">/ 25</span>
+			<section class="mb-6 grid grid-cols-3 gap-3 text-center" style="font-family: sans-serif;">
+				<div class="border border-gray-300 bg-white p-3">
+					<div class="text-xs text-gray-500">平均正答数</div>
+					<div class="mt-1 text-xl font-bold text-gray-900">
+						{stats.mean.toFixed(1)} <span class="text-xs font-normal text-gray-500">問</span>
 					</div>
 				</div>
-				<div class="rounded-xl bg-gray-900/70 p-3">
-					<div class="text-xs text-gray-400">標準偏差 (SD)</div>
-					<div class="mt-1 text-xl font-bold text-blue-400">{stats.std_dev.toFixed(1)}</div>
+				<div class="border border-gray-300 bg-white p-3">
+					<div class="text-xs text-gray-500">標準偏差 (SD)</div>
+					<div class="mt-1 text-xl font-bold text-gray-900">{stats.std_dev.toFixed(1)}</div>
 				</div>
-				<div class="rounded-xl bg-gray-900/70 p-3">
-					<div class="text-xs text-gray-400">完走者数</div>
-					<div class="mt-1 text-xl font-bold text-emerald-400">
+				<div class="border border-gray-300 bg-white p-3">
+					<div class="text-xs text-gray-500">受験完了者数</div>
+					<div class="mt-1 text-xl font-bold text-gray-900">
 						{stats.total_completions.toLocaleString()}
 					</div>
 				</div>
 			</section>
 		{/if}
 
-		<!-- 難易度選択 -->
-		<section class="mb-8">
-			<h2 class="mb-3 text-sm font-bold text-gray-200">出題プール（難易度）を選択</h2>
+		<!-- 級（難易度）選択 -->
+		<section class="mb-8" style="font-family: sans-serif;">
+			<h2 class="mb-3 text-sm font-bold text-gray-900">受験級を選択してください</h2>
 			<div class="space-y-2.5">
 				{#each tierOptions as opt}
 					<label
-						class="flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 transition {difficultyTier ===
+						class="flex cursor-pointer items-start gap-3 rounded-sm border p-3.5 transition {difficultyTier ===
 						opt.value
-							? 'border-pink-500 bg-pink-950/30'
-							: 'border-gray-700 bg-gray-900/50 hover:border-gray-500'}"
+							? 'border-gray-900 bg-gray-100'
+							: 'border-gray-300 bg-white hover:border-gray-600'}"
 					>
 						<input
 							type="radio"
 							name="difficulty"
 							value={opt.value}
 							bind:group={difficultyTier}
-							class="mt-1 text-pink-500 focus:ring-pink-500"
+							class="mt-1 text-gray-900 focus:ring-gray-900"
 						/>
 						<div>
-							<div class="font-semibold text-white">{opt.label}</div>
-							<div class="text-xs text-gray-400">{opt.desc}</div>
+							<div class="font-bold text-gray-900">{opt.label}</div>
+							<div class="text-xs text-gray-600">{opt.desc}</div>
 						</div>
 					</label>
 				{/each}
@@ -142,16 +148,17 @@
 		</section>
 
 		{#if errorMessage}
-			<div class="mb-4 rounded-lg bg-red-900/50 p-3 text-sm text-red-200">{errorMessage}</div>
+			<div class="mb-4 border border-red-400 bg-red-50 p-3 text-sm text-red-700">{errorMessage}</div>
 		{/if}
 
 		<button
 			type="button"
 			on:click={startExam}
 			disabled={isStarting}
-			class="w-full rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 py-4 text-lg font-bold text-white shadow-lg transition hover:from-pink-500 hover:to-rose-500 disabled:cursor-not-allowed disabled:opacity-50"
+			class="w-full rounded-sm border-2 border-gray-900 bg-gray-900 py-4 text-lg font-bold text-white shadow transition hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-50"
+			style="font-family: sans-serif;"
 		>
-			{isStarting ? '検定を準備中...' : '検定を始める（全50問）'}
+			{isStarting ? '問題用紙を準備中...' : '試験を開始する'}
 		</button>
 	</div>
 </main>
