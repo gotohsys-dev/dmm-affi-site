@@ -113,11 +113,25 @@
 			</a>
 		</div>
 	{:else if result}
+		{@const score100 = Math.round((result.score / result.total) * 100)}
+		{@const isPassed = score100 >= 65}
 		<!-- スコア・偏差値・ランク -->
 		<section class="mb-8 rounded-2xl border border-gray-700 bg-gray-800/80 p-6 text-center shadow-xl sm:p-8">
 			<div class="text-sm font-semibold text-pink-400">検定結果</div>
-			<div class="mt-2 text-5xl font-extrabold text-white">
-				{result.score} <span class="text-2xl font-normal text-gray-400">/ {result.total}</span>
+			<div class="mt-3">
+				<span
+					class="inline-block rounded-full px-5 py-1.5 text-lg font-extrabold {isPassed
+						? 'bg-emerald-600 text-white'
+						: 'bg-red-600/80 text-white'}"
+				>
+					{isPassed ? '🎉 合格（65点以上）' : '不合格（合格ライン: 65点）'}
+				</span>
+			</div>
+			<div class="mt-3 text-5xl font-extrabold text-white">
+				{score100} <span class="text-2xl font-normal text-gray-400">点 / 100点</span>
+			</div>
+			<div class="mt-1 text-sm text-gray-400">
+				（正答数: {result.score} / {result.total} 問）
 			</div>
 			<div class="mt-4 flex flex-wrap justify-center gap-4">
 				<div class="rounded-xl bg-gray-900/80 px-5 py-3">

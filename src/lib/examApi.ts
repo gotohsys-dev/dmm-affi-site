@@ -1,6 +1,6 @@
 import { PUBLIC_API_BASE } from '$env/static/public';
 
-export type DifficultyTier = 'top_5000' | 'top_10000' | 'all';
+export type DifficultyTier = 'grade_3' | 'grade_2' | 'grade_1' | 'special' | 'top_5000' | 'top_10000' | 'all';
 
 export interface ExamChoice {
 	id: string;

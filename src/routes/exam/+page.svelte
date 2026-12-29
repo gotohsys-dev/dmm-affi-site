@@ -8,26 +8,31 @@
 		type ExamStats
 	} from '$lib/examApi';
 
-	let difficultyTier: DifficultyTier = 'top_5000';
+	let difficultyTier: DifficultyTier = 'grade_3';
 	let stats: (ExamStats & { is_mock?: boolean }) | null = null;
 	let isStarting = false;
 	let errorMessage = '';
 
 	const tierOptions: { value: DifficultyTier; label: string; desc: string }[] = [
 		{
-			value: 'top_5000',
-			label: '標準（ランキング上位 5,000位）',
-			desc: '人気作品中心のスタンダードな出題プールです。'
+			value: 'grade_3',
+			label: '3級（入門・ランキング上位 1,000位）',
+			desc: '超人気作品から出題される入門レベルです。'
 		},
 		{
-			value: 'top_10000',
-			label: '上級（ランキング上位 10,000位）',
-			desc: 'より幅広い作品から出題されるチャレンジ向けプールです。'
+			value: 'grade_2',
+			label: '2級（標準・ランキング上位 3,000位）',
+			desc: '定番から中堅まで幅広く出題される標準レベルです。'
 		},
 		{
-			value: 'all',
-			label: 'マニア（全対象作品）',
-			desc: '登録されている全単体作品からランダムに出題します。'
+			value: 'grade_1',
+			label: '1級（上級・ランキング上位 5,000位）',
+			desc: '深い知識が問われる上級者向けレベルです。'
+		},
+		{
+			value: 'special',
+			label: '特級（マニア・全対象作品）',
+			desc: '全対象作品からランダムに出題される最高難度です。'
 		}
 	];
 
@@ -59,13 +64,13 @@
 			<span
 				class="inline-block rounded-full bg-pink-600/20 px-3 py-1 text-xs font-semibold text-pink-300"
 			>
-				25問・5択チャレンジ
+				50問・5択チャレンジ（65点以上で合格）
 			</span>
 			<h1 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
 				女優検定
 			</h1>
 			<p class="mt-2 text-sm text-gray-300">
-				モザイク加工されたパッケージ画像から出演女優を当てる25問の検定です。
+				モザイク加工されたパッケージ画像から出演女優を当てる50問の検定です。
 			</p>
 		</div>
 
@@ -81,9 +86,9 @@
 		<section class="mb-6 rounded-xl bg-gray-900/70 p-4 text-sm text-gray-300">
 			<h2 class="mb-2 font-bold text-white">出題ルール・注意事項</h2>
 			<ul class="list-disc space-y-1 pl-5">
-				<li>単体出演作のみから全25問を出題します（同一セッション内で女優の重複はありません）。</li>
+				<li>単体出演作のみから全50問を出題します（同一セッション内で女優の重複はありません）。</li>
 				<li>各問5択から1名を選択してください。回答確定後に正解と商品ページリンクが表示されます。</li>
-				<li>25問すべて回答すると、偏差値・ランク・全体分布グラフが算出されます。</li>
+				<li>100点満点換算で<strong>65点以上</strong>で合格となります。</li>
 			</ul>
 		</section>
 
@@ -146,7 +151,7 @@
 			disabled={isStarting}
 			class="w-full rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 py-4 text-lg font-bold text-white shadow-lg transition hover:from-pink-500 hover:to-rose-500 disabled:cursor-not-allowed disabled:opacity-50"
 		>
-			{isStarting ? '検定を準備中...' : '検定を始める（全25問）'}
+			{isStarting ? '検定を準備中...' : '検定を始める（全50問）'}
 		</button>
 	</div>
 </main>
