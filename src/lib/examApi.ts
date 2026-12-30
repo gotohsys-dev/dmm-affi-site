@@ -199,9 +199,10 @@ export function calculateRank(score: number, total: number = 25): string {
 }
 
 // --- API クライアント ---
-export async function getExamStats(): Promise<ExamStats & { is_mock?: boolean }> {
+export async function getExamStats(difficultyTier?: DifficultyTier): Promise<ExamStats & { is_mock?: boolean }> {
 	try {
-		const res = await fetch(`${PUBLIC_API_BASE}/stats/`);
+		const qs = difficultyTier ? `?difficulty_tier=${encodeURIComponent(difficultyTier)}` : '';
+		const res = await fetch(`${PUBLIC_API_BASE}/stats/${qs}`);
 		if (!res.ok) throw new Error(`HTTP ${res.status}`);
 		return await res.json();
 	} catch {

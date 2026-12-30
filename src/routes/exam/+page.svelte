@@ -36,9 +36,17 @@
 		}
 	];
 
+	let mounted = false;
 	onMount(async () => {
-		stats = await getExamStats();
+		mounted = true;
+		stats = await getExamStats(difficultyTier);
 	});
+
+	$: if (mounted && difficultyTier) {
+		getExamStats(difficultyTier).then((res) => {
+			stats = res;
+		});
+	}
 
 	async function startExam() {
 		if (isStarting) return;
