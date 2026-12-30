@@ -188,12 +188,13 @@ function createMockSession(): CreateExamResponse {
 	};
 }
 
-export function calculateRank(score: number): string {
-	if (score >= 23) return 'SS級';
-	if (score >= 20) return 'S級';
-	if (score >= 16) return 'A級';
-	if (score >= 12) return 'B級';
-	if (score >= 8) return 'C級';
+export function calculateRank(score: number, total: number = 25): string {
+	const score100 = total > 0 ? Math.round((score / total) * 100) : 0;
+	if (score100 >= 90) return 'SS級';
+	if (score100 >= 80) return 'S級';
+	if (score100 >= 65) return 'A級';
+	if (score100 >= 50) return 'B級';
+	if (score100 >= 30) return 'C級';
 	return 'D級';
 }
 

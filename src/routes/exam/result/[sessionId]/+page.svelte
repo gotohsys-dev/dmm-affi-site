@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onDestroy, onMount, tick } from 'svelte';
+	import { PUBLIC_API_BASE } from '$env/static/public';
 	import { page } from '$app/stores';
 	import Chart from 'chart.js/auto';
 	import { getExamResult, type ExamResultResponse } from '$lib/examApi';
@@ -92,9 +93,11 @@
 		if (!result) return;
 		const score100 = Math.round((result.score / result.total) * 100);
 		const passLabel = score100 >= 65 ? '合格' : '不合格';
-		const examUrl = `${window.location.origin}/exam`;
-		const text = `【女優検定】${passLabel}！\n得点: ${score100}点 / 100点 (${result.score}/${result.total}問)\n偏差値: ${result.deviation_score.toFixed(1)}\n認定ランク: ${result.rank}\n\nあなたも挑戦してみよう！`;
-		const intentUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(examUrl)}`;
+		const tierMap: Record<string, string> = { grade_3: '3級', grade_2: '2級', grade_1: '1級', special: '特級' };
+		const tierLabel = tierMap[(result as any).difficulty_tier] || '';
+		const resultUrl = window.location.href;
+		const text = `【女優検定${tierLabel ? ' ' + tierLabel : ''}】${passLabel}！\n得点: ${score100}点 / 100点 (${result.score}/${result.total}問)\n偏差値: ${result.deviation_score.toFixed(1)}\n認定ランク: ${result.rank}\n\nあなたも挑戦してみよう！`;
+		const intentUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(resultUrl)}`;
 		window.open(intentUrl, '_blank', 'noopener,noreferrer');
 	}
 
@@ -111,6 +114,9 @@
 
 <svelte:head>
 	<title>検定結果 | 女優検定</title>
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta property="og:title" content="セクシー女優検定 結果通知書" />
+	<meta property="og:image" content={`${PUBLIC_API_BASE}/exams/${sessionId}/ogp.png`} />
 </svelte:head>
 
 <main class="container mx-auto max-w-4xl px-4 py-10">
@@ -127,6 +133,8 @@
 	{:else if result}
 		{@const score100 = Math.round((result.score / result.total) * 100)}
 		{@const isPassed = score100 >= 65}
+		{@const tierMapMain: Record<string, string> = { grade_3: '3級', grade_2: '2級', grade_1: '1級', special: '特級' }}
+		{@const tierLabelMain = tierMapMain[(result as any).difficulty_tier] || ''}
 		<!-- スコア・偏差値・ランク（ペーパー試験風） -->
 		<section
 			class="mb-8 border-2 border-gray-900 bg-[#fdfcf8] p-6 text-center text-gray-900 shadow-lg sm:p-8"
@@ -134,6 +142,11 @@
 		>
 			<div class="text-xs font-bold tracking-[0.2em] text-gray-600">EXAMINATION RESULT</div>
 			<h1 class="mt-1 text-2xl font-extrabold tracking-widest text-gray-950">検 定 結 果 通 知 書</h1>
+			{#if tierLabelMain}
+				<div class="mt-2 inline-block border border-gray-700 bg-white px-3 py-0.5 text-sm font-bold tracking-wider text-gray-900">
+					セクシー女優検定 {tierLabelMain}
+				</div>
+			{/if}
 			<div class="mx-auto my-3 h-0.5 w-24 bg-gray-900"></div>
 			<div class="mt-3">
 				<span
