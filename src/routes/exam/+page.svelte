@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onDestroy, onMount, tick } from 'svelte';
 	import { goto } from '$app/navigation';
+	import { Chart, registerables } from 'chart.js';
 	import {
 		createExamSession,
 		getExamStats,
@@ -12,6 +13,49 @@
 	let stats: (ExamStats & { is_mock?: boolean }) | null = null;
 	let isStarting = false;
 	let errorMessage = '';
+	let chartCanvas: HTMLCanvasElement;
+	let chartInstance: Chart | null = null;
+
+	Chart.register(...registerables);
+
+	async function renderChart(histogram: Record<string, number>) {
+		await tick();
+		if (!chartCanvas) return;
+		if (chartInstance) {
+			chartInstance.destroy();
+		}
+		const labels = Object.keys(histogram);
+		const values = Object.values(histogram);
+		chartInstance = new Chart(chartCanvas, {
+			type: 'bar',
+			data: {
+				labels,
+				datasets: [
+					{
+						label: '受験者数',
+						data: values,
+						backgroundColor: 'rgba(156, 163, 175, 0.7)',
+						borderRadius: 4
+					}
+				]
+			},
+			options: {
+				responsive: true,
+				maintainAspectRatio: false,
+				plugins: {
+					legend: { display: false }
+				},
+				scales: {
+					x: { ticks: { color: '#9ca3af' }, grid: { display: false } },
+					y: { ticks: { color: '#9ca3af', precision: 0 }, grid: { color: 'rgba(75,85,99,0.3)' } }
+				}
+			}
+		});
+	}
+
+	onDestroy(() => {
+		chartInstance?.destroy();
+	});
 
 	const tierOptions: { value: DifficultyTier; label: string; desc: string }[] = [
 		{
@@ -40,11 +84,17 @@
 	onMount(async () => {
 		mounted = true;
 		stats = await getExamStats(difficultyTier);
+		if (stats?.histogram) {
+			await renderChart(stats.histogram);
+		}
 	});
 
 	$: if (mounted && difficultyTier) {
-		getExamStats(difficultyTier).then((res) => {
+		getExamStats(difficultyTier).then(async (res) => {
 			stats = res;
+			if (res?.histogram) {
+				await renderChart(res.histogram);
+			}
 		});
 	}
 
@@ -108,22 +158,27 @@
 
 		<!-- 全体統計プレビュー -->
 		{#if stats}
-			<section class="mb-6 grid grid-cols-3 gap-3 text-center" style="font-family: sans-serif;">
-				<div class="border border-gray-300 bg-white p-3">
-					<div class="text-xs text-gray-500">平均正答数</div>
-					<div class="mt-1 text-xl font-bold text-gray-900">
-						{stats.mean.toFixed(1)} <span class="text-xs font-normal text-gray-500">問</span>
+			<section class="mb-6" style="font-family: sans-serif;">
+				<div class="grid grid-cols-3 gap-3 text-center">
+					<div class="border border-gray-300 bg-white p-3">
+						<div class="text-xs text-gray-500">平均正答数</div>
+						<div class="mt-1 text-xl font-bold text-gray-900">
+							{stats.mean.toFixed(1)} <span class="text-xs font-normal text-gray-500">問</span>
+						</div>
+					</div>
+					<div class="border border-gray-300 bg-white p-3">
+						<div class="text-xs text-gray-500">標準偏差 (SD)</div>
+						<div class="mt-1 text-xl font-bold text-gray-900">{stats.std_dev.toFixed(1)}</div>
+					</div>
+					<div class="border border-gray-300 bg-white p-3">
+						<div class="text-xs text-gray-500">受験完了者数</div>
+						<div class="mt-1 text-xl font-bold text-gray-900">
+							{stats.total_completions.toLocaleString()}
+						</div>
 					</div>
 				</div>
-				<div class="border border-gray-300 bg-white p-3">
-					<div class="text-xs text-gray-500">標準偏差 (SD)</div>
-					<div class="mt-1 text-xl font-bold text-gray-900">{stats.std_dev.toFixed(1)}</div>
-				</div>
-				<div class="border border-gray-300 bg-white p-3">
-					<div class="text-xs text-gray-500">受験完了者数</div>
-					<div class="mt-1 text-xl font-bold text-gray-900">
-						{stats.total_completions.toLocaleString()}
-					</div>
+				<div class="mt-3 h-48 w-full border border-gray-300 bg-gray-900 p-2">
+					<canvas bind:this={chartCanvas}></canvas>
 				</div>
 			</section>
 		{/if}
