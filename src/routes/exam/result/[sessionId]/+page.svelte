@@ -116,7 +116,7 @@
 	<title>検定結果 | 女優検定</title>
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta property="og:title" content="セクシー女優検定 結果通知書" />
-	<meta property="og:image" content={`${PUBLIC_API_BASE}/exams/${sessionId}/ogp.png`} />
+	<meta property="og:image" content={`${PUBLIC_API_BASE}/exams/${$page.params.sessionId}/ogp.png`} />
 </svelte:head>
 
 <main class="container mx-auto max-w-4xl px-4 py-10">
