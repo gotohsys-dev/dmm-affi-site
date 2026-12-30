@@ -140,6 +140,26 @@
 					</span>
 				</button>
 				<div class="mt-1 text-center text-xs text-gray-500">図 {currentIndex + 1}　対象作品パッケージ</div>
+				{#if currentQuestion.affiliate_url}
+					<div class="mt-2 text-center">
+						<button
+							type="button"
+							on:click={() => {
+								if (
+									confirm(
+										'商品ページへ移動すると、現在の試験が中断（リセット）されますがよろしいですか？'
+									)
+								) {
+									window.open(currentQuestion.affiliate_url, '_blank', 'noopener,noreferrer');
+									goto('/exam');
+								}
+							}}
+							class="inline-block rounded border border-amber-600/60 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-900 transition hover:bg-amber-100"
+						>
+							この作品をチェックする ↗
+						</button>
+					</div>
+				{/if}
 			</div>
 
 			<!-- 5択ボタン（ア〜オ マークシート風） -->

@@ -11,6 +11,7 @@ export interface ExamQuestion {
 	index: number;
 	question_id: string;
 	masked_image_url: string;
+	affiliate_url?: string;
 	choices: ExamChoice[];
 }
 
