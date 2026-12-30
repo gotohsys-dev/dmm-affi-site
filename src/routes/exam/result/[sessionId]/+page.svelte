@@ -27,6 +27,7 @@
 
 	function getBucketForScore(score: number, labels: string[]): string {
 		for (const label of labels) {
+			if (label === String(score)) return label;
 			const [minStr, maxStr] = label.split('-');
 			const min = Number(minStr);
 			const max = Number(maxStr);
