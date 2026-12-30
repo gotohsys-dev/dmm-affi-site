@@ -296,11 +296,18 @@
 							? 'border-emerald-700/40 bg-white'
 							: 'border-red-700/40 bg-white'}"
 					>
-						<img
-							src={item.masked_image_url}
-							alt={`Q${item.index}`}
-							class="h-20 w-28 shrink-0 border border-gray-300 bg-gray-100 object-cover"
-						/>
+						<a
+							href={item.affiliate_url}
+							target="_blank"
+							rel="noopener noreferrer nofollow"
+							class="shrink-0 transition hover:opacity-80"
+						>
+							<img
+								src={item.masked_image_url}
+								alt={`Q${item.index}`}
+								class="h-20 w-28 border border-gray-300 bg-gray-100 object-cover"
+							/>
+						</a>
 						<div class="min-w-0 flex-1 text-xs">
 							<div class="flex items-center justify-between">
 								<span class="font-bold text-gray-900">問{item.index}</span>
