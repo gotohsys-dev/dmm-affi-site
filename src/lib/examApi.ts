@@ -189,12 +189,12 @@ function createMockSession(): CreateExamResponse {
 }
 
 export function calculateRank(score: number): string {
-	if (score >= 23) return 'SS (伝説のソムリエ)';
-	if (score >= 20) return 'S (熟練マスター)';
-	if (score >= 16) return 'A (上級マニア)';
-	if (score >= 12) return 'B (中級ファン)';
-	if (score >= 8) return 'C (初級)';
-	return 'D (これからに期待)';
+	if (score >= 23) return 'SS級';
+	if (score >= 20) return 'S級';
+	if (score >= 16) return 'A級';
+	if (score >= 12) return 'B級';
+	if (score >= 8) return 'C級';
+	return 'D級';
 }
 
 // --- API クライアント ---

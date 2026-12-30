@@ -73,6 +73,8 @@
 	}
 </script>
 
+<svelte:window on:keydown={(e) => e.key === 'Escape' && isZoomed && (isZoomed = false)} />
+
 <svelte:head>
 	<title>問{currentIndex + 1} ({currentIndex + 1}/{totalQuestions}) | 女優検定</title>
 </svelte:head>
